@@ -2,6 +2,7 @@ package com.sprint.mission.discodeit.entity;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.time.Instant;
 import java.util.UUID;
 
 public class Channel implements Serializable {
@@ -18,7 +19,7 @@ public class Channel implements Serializable {
 
     public Channel(ChannelType type, String name, String description) {
         this.id = UUID.randomUUID();
-        this.createdAt = System.currentTimeMillis();
+        this.createdAt = Instant.now().getEpochSecond();
         this.type = type;
         this.name = name;
         this.description = description;
@@ -48,14 +49,19 @@ public class Channel implements Serializable {
         return description;
     }
 
-    public void update(String name, String description) {
-        this.name = name;
-        this.description = description;
-        this.updatedAt = System.currentTimeMillis();
-    }
+    public void update(String newName, String newDescription) {
+        boolean anyValueUpdated = false;
+        if (newName != null && !newName.equals(this.name)) {
+            this.name = newName;
+            anyValueUpdated = true;
+        }
+        if (newDescription != null && !newDescription.equals(this.description)) {
+            this.description = newDescription;
+            anyValueUpdated = true;
+        }
 
-    @Override
-    public String toString() {
-        return "Channel{id=" + id + ", name='" + name + "', description='" + description + "'}";
+        if (anyValueUpdated) {
+            this.updatedAt = Instant.now().getEpochSecond();
+        }
     }
 }
